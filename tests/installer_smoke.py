@@ -76,7 +76,7 @@ def wizard_install(package, folder, desktop):
     ui.click_control(button)
     assert process.wait(15) == 0, f"Interactive install did not complete. See {log}"
     about = ui.wait_for(lambda: ui.visible_window("QuietShelf.About"), "opt-in About action opens the installed app", 12)
-    assert "Release 0.1.1" in ui.get_text(ui.child(about, 401))
+    assert "Version 0.1.2" in ui.get_text(ui.child(about, 401))
     host = ui.find("QuietShelf.Host", None)
     assert host
     ui.post(host, 0x10)

@@ -121,9 +121,9 @@ def identity(name):
     return "{" + str(uuid.uuid5(NAMESPACE, name)).upper() + "}"
 
 ARCH = {"x86": ("Intel", 0, 0x014c), "x64": ("x64", 256, 0x8664), "ARM64": ("Arm64", 256, 0xaa64)}
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 INSTALLER_REVISION = "windows-11"
-DISPLAY = "Release 0.1.1"
+DISPLAY = "Release 0.1.2"
 PAYLOAD = [
     ("FileApp", "QuietShelf.exe", None),
     ("FileGuide", "Read-Me.txt", "Read-Me.txt"),

@@ -4,8 +4,8 @@
 1 RT_MANIFEST "assets/QuietShelf.manifest"
 
 1 VERSIONINFO
- FILEVERSION 0,1,1,0
- PRODUCTVERSION 0,1,1,0
+ FILEVERSION 0,1,2,0
+ PRODUCTVERSION 0,1,2,0
  FILEOS VOS_NT_WINDOWS32
  FILETYPE VFT_APP
 BEGIN
@@ -14,11 +14,11 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "Quiet Shelf"
-            VALUE "FileVersion", "0.1.1"
+            VALUE "FileVersion", "0.1.2"
             VALUE "InternalName", "QuietShelf"
             VALUE "OriginalFilename", "QuietShelf.exe"
             VALUE "ProductName", "Quiet Shelf"
-            VALUE "ProductVersion", "0.1.1"
+            VALUE "ProductVersion", "0.1.2"
             VALUE "Comments", "Built by Yamen Alshafai"
         END
     END

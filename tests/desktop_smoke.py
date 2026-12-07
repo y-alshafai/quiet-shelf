@@ -306,7 +306,7 @@ def verify_languages(exe, host, panel, path, folder):
     wait_for(lambda: "\ndark 450 fr\n" in path.read_text(encoding="utf-8"), "French preference saves")
     assert launch_shelf(exe, "--about").wait(8) == 0
     about = wait_for(lambda: visible_window("QuietShelf.About"), "French About opens")
-    assert get_text(child(about, 401)).startswith("Version 0.1.1")
+    assert get_text(child(about, 401)).startswith("Version 0.1.2")
     assert "zone de notification" in get_text(child(about, 403))
     capture(about, folder / "about-fr.png")
     send(child(about, 404), 0xF5)
@@ -475,8 +475,8 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         if quick:
             assert launch_shelf(exe, "--about").wait(8) == 0
             about = wait_for(lambda: visible_window("QuietShelf.About"), "About opens on this architecture")
-            assert "Release 0.1.1" in get_text(child(about, 401))
-            assert "y-alshafai" in get_text(child(about, 405))
+            assert "Version 0.1.2" in get_text(child(about, 401))
+            assert get_text(child(about, 405)) == "Built by Yamen Alshafai"
             send(child(about, 404), 0xF5)
             assert launch_shelf(exe, "--show").wait(8) == 0
             panel = wait_for(lambda: visible_window("QuietShelf.Panel"), "grid opens on this architecture")
@@ -542,7 +542,7 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         click_control(child(menu, 315))
         about = wait_for(lambda: visible_window("QuietShelf.About"), "About opens from the tray")
         verify_glass(about)
-        assert get_text(child(about, 401)) == "Version 0.1.1"
+        assert get_text(child(about, 401)) == "Version 0.1.2"
         assert get_text(child(about, 402)) == "A Windows 11 tray launcher for your favorite apps."
         assert get_text(child(about, 405)) == "Built by Yamen Alshafai"
         audit_corners(about, folder / "about-dark.png")

@@ -1,4 +1,4 @@
-Quiet Shelf 0.1.1 for Windows 11
+Quiet Shelf 0.1.2 for Windows 11
 
 INSTALL OR RUN PORTABLY
 

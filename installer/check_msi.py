@@ -23,7 +23,7 @@ def check(package, build, architecture):
     summary = command("msiinfo", "suminfo", package)
     assert f"{PLATFORMS[architecture]};1033" in summary, summary
     props = {row["Property"]: row["Value"] for row in table(package, "Property")}
-    assert props["ProductVersion"] == "0.1.1"
+    assert props["ProductVersion"] == "0.1.2"
     assert all(key not in props for key in ("ALLUSERS", "QSLAUNCH", "QSABOUT", "QSSTARTUP"))
     assert props["ARPURLINFOABOUT"] == "https://github.com/y-alshafai"
     launch_condition, = table(package, "LaunchCondition")

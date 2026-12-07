@@ -55,7 +55,7 @@ inline constexpr auto translations = std::to_array<std::array<const wchar_t*, 3>
     {L"To start with Windows, install Quiet Shelf with its MSI and select Start with Windows in Setup.", L"Pour démarrer avec Windows, installez Quiet Shelf avec le fichier MSI et cochez l’option correspondante.", L"للتشغيل مع Windows، ثبّت Quiet Shelf بملف MSI وحدّد خيار التشغيل مع Windows في معالج التثبيت."},
     {L"Windows could not open Quiet Shelf Setup. Reopen the MSI to change the startup option.", L"Impossible d’ouvrir l’assistant de Quiet Shelf. Rouvrez le MSI pour modifier l’option de démarrage.", L"تعذّر فتح معالج تثبيت Quiet Shelf. أعد فتح ملف MSI لتغيير خيار التشغيل."},
     {L"About Quiet Shelf", L"À propos de Quiet Shelf", L"حول Quiet Shelf"},
-    {L"Version 0.1.1", L"Version 0.1.1", L"الإصدار 0.1.1"},
+    {L"Version 0.1.2", L"Version 0.1.2", L"الإصدار 0.1.2"},
     {L"A Windows 11 tray launcher for your favorite apps.", L"Un lanceur pour vos applications favorites dans la zone de notification de Windows 11.", L"مشغّل لتطبيقاتك المفضّلة من منطقة الإعلام في Windows 11."},
     {L"Hover over the tray icon to open your pinned apps. Send feedback through GitHub.", L"Survolez l’icône de la zone de notification pour ouvrir vos applications épinglées. Envoyez vos commentaires sur GitHub.", L"مرّر المؤشر فوق الأيقونة في منطقة الإعلام لفتح تطبيقاتك المثبّتة. أرسل ملاحظاتك عبر GitHub."},
     {L"Built by Yamen Alshafai", L"Créé par Yamen Alshafai", L"تطوير يامن الشافعي"},
