@@ -1,0 +1,47 @@
+Quiet Shelf — Release 0.1.1
+Built by Yamen Alshafai
+Windows 11 portable launcher and per-user setup
+
+CHOOSE A BUILD
+
+Check Settings > System > About > System type.
+ARM64 is native on Windows on Arm. x64 is native on 64-bit Intel and AMD.
+x86 is a 32-bit application for use on 64-bit Windows 11 when needed.
+Windows 11 requires a 64-bit operating system.
+
+INSTALL OR RUN PORTABLY
+
+MSI: Open the matching installer for your Windows account. Setup adds a
+Start menu shortcut. Choose whether to create a desktop shortcut or start
+Quiet Shelf when you sign in. The finish page offers the app and About.
+
+ZIP: Use Extract All, then open QuietShelf.exe from the extracted folder.
+
+Hover over the four-square notification-area icon to open your pinned
+apps. If Windows places it under the up arrow, open that area or move the
+icon beside the clock. Right-click for Manage apps, Appearance, Language,
+Panel options, About, and Exit. Language offers English, French, and
+Arabic, with a right-to-left layout in Arabic.
+
+Manage apps searches the Windows Start app catalog. Browse can pin an
+executable on a local drive or a shortcut to a local executable. The
+grid displays up to 32 favorites. Changes are saved in QuietShelf.settings
+beside the executable. Copy that file to move your pins and preferences.
+
+REPAIR OR UNINSTALL
+
+Exit Quiet Shelf using its tray menu before repair or uninstall. Reopen
+the MSI for Repair, or uninstall from Settings > Apps > Installed apps.
+
+SUPPORT
+
+Feedback and change requests belong on GitHub.
+https://github.com/y-alshafai/quiet-shelf/issues
+About opens the GitHub profile of the maintainer.
+
+SECURITY UPDATE
+
+Start with Windows is off by default. For an installed copy, right-click
+the tray icon and choose Start with Windows to reopen Setup. Change the
+checkbox and select Apply. Setup manages the per-user Startup shortcut.
+Portable copies run when opened. The release is unsigned.
