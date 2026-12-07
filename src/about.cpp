@@ -33,15 +33,13 @@ constexpr std::array content{
     Row{22, 82, 408, 54},
     Row{22, 137, 408, 53},
     Row{404, 13, 30, 30},
-    Row{22, 194, 146, 24},
+    Row{22, 194, 210, 24},
 };
 
 const wchar_t* row_text(const State& app, std::size_t index) {
-    constexpr Text ids[]{Text::about_credit, Text::about_intro, Text::about_help, Text::close};
+    constexpr Text ids[]{Text::about_version, Text::about_intro, Text::about_help, Text::close, Text::about_credit};
     if (index == 0)
         return L"Quiet Shelf";
-    if (index == content.size() - 1)
-        return L"GitHub · y-alshafai";
     return app.text(ids[index - 1]);
 }
 

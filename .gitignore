@@ -1,0 +1,8 @@
+# Build and test output
+/build/
+*.msi
+__pycache__/
+
+# Local pins, preferences, and pending saves
+QuietShelf.settings
+QuietShelf.settings{*}.tmp

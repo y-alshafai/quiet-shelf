@@ -542,10 +542,9 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         click_control(child(menu, 315))
         about = wait_for(lambda: visible_window("QuietShelf.About"), "About opens from the tray")
         verify_glass(about)
-        assert "Built by Yamen Alshafai" in get_text(child(about, 401))
-        assert "Release 0.1.1" in get_text(child(about, 401))
-        assert "y-alshafai" in get_text(child(about, 405))
-        assert "Quiet Switch and Quiet Processes" in get_text(child(about, 402))
+        assert get_text(child(about, 401)) == "Version 0.1.1"
+        assert get_text(child(about, 402)) == "A Windows 11 tray launcher for your favorite apps."
+        assert get_text(child(about, 405)) == "Built by Yamen Alshafai"
         audit_corners(about, folder / "about-dark.png")
         click_control(child(about, 404))
         wait_for(lambda: not visible(about), "About close button works")

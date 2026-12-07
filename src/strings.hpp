@@ -11,7 +11,7 @@ enum class Text {
     pin_selected, browse, refresh, move_up, move_down, remove, close, search,
     settings_missing, catalogue_loading, catalogue_unavailable, no_matches, installed, pinned, pin_count,
     duplicate, local_apps, browse_title, local_only, empty_shelf, launch_failed, save_failed,
-    startup_setup, startup_failed, about_title, about_credit, about_intro, about_help, github_failed,
+    startup_setup, startup_failed, about_title, about_version, about_intro, about_help, about_credit, github_failed,
     count
 };
 
@@ -55,9 +55,10 @@ inline constexpr auto translations = std::to_array<std::array<const wchar_t*, 3>
     {L"To start with Windows, install Quiet Shelf with its MSI and select Start with Windows in Setup.", L"Pour démarrer avec Windows, installez Quiet Shelf avec le fichier MSI et cochez l’option correspondante.", L"للتشغيل مع Windows، ثبّت Quiet Shelf بملف MSI وحدّد خيار التشغيل مع Windows في معالج التثبيت."},
     {L"Windows could not open Quiet Shelf Setup. Reopen the MSI to change the startup option.", L"Impossible d’ouvrir l’assistant de Quiet Shelf. Rouvrez le MSI pour modifier l’option de démarrage.", L"تعذّر فتح معالج تثبيت Quiet Shelf. أعد فتح ملف MSI لتغيير خيار التشغيل."},
     {L"About Quiet Shelf", L"À propos de Quiet Shelf", L"حول Quiet Shelf"},
-    {L"Release 0.1.1 · Built by Yamen Alshafai", L"Version 0.1.1 · Conçu par Yamen Alshafai", L"الإصدار 0.1.1 · تصميم يامن الشافعي"},
-    {L"A Windows tray launcher from the designer of Quiet Switch and Quiet Processes.", L"Un lanceur pour la zone de notification de Windows, par le créateur de Quiet Switch et de Quiet Processes.", L"مشغّل تطبيقات من منطقة الإعلام في Windows، من مصمّم Quiet Switch وQuiet Processes."},
+    {L"Version 0.1.1", L"Version 0.1.1", L"الإصدار 0.1.1"},
+    {L"A Windows 11 tray launcher for your favorite apps.", L"Un lanceur pour vos applications favorites dans la zone de notification de Windows 11.", L"مشغّل لتطبيقاتك المفضّلة من منطقة الإعلام في Windows 11."},
     {L"Hover over the tray icon to open your pinned apps. Send feedback through GitHub.", L"Survolez l’icône de la zone de notification pour ouvrir vos applications épinglées. Envoyez vos commentaires sur GitHub.", L"مرّر المؤشر فوق الأيقونة في منطقة الإعلام لفتح تطبيقاتك المثبّتة. أرسل ملاحظاتك عبر GitHub."},
+    {L"Built by Yamen Alshafai", L"Créé par Yamen Alshafai", L"تطوير يامن الشافعي"},
     {L"Windows could not open GitHub. Visit github.com/y-alshafai.", L"Impossible d’ouvrir GitHub. Accédez à github.com/y-alshafai.", L"تعذّر فتح GitHub. تفضّل بزيارة github.com/y-alshafai."},
 });
 

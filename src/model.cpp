@@ -110,9 +110,11 @@ bool launch_target(const App& app) {
 }
 
 bool add_pin(Settings& settings, App app) {
-    if (app.name.empty() || app.location.empty() || app.name.size() > 512 || app.location.size() > 32767 ||
-        !launch_target(app) || settings.pins.size() >= max_pins || std::any_of(settings.pins.begin(), settings.pins.end(),
-            [&](const App& pin) { return same_app(app, pin); }))
+    if (app.name.empty() || app.name.size() > 512 ||
+        app.location.empty() || app.location.size() > 32767 ||
+        !launch_target(app) || settings.pins.size() >= max_pins)
+        return false;
+    if (std::ranges::any_of(settings.pins, [&](const App& pin) { return same_app(app, pin); }))
         return false;
     settings.pins.push_back(std::move(app));
     return true;

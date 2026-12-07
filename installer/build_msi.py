@@ -174,7 +174,7 @@ def dialogs(db, artwork):
     for dialog in ("Welcome", "Maintenance", "Finished"):
         item(dialog,"Image","Bitmap",0,0,94,181,"Artwork")
         item(dialog,"Heading","Text",108,18,238,24,"{\\Heading}Quiet Shelf")
-    item("Welcome","Version","Text",108,46,239,20,f"{DISPLAY} · Built by Yamen Alshafai")
+    item("Welcome","Version","Text",108,46,239,20,DISPLAY)
     item("Welcome","Note","Text",108,67,239,28,"Setup installs Quiet Shelf for your Windows account and adds it to Start.")
     item("Welcome","Desktop","CheckBox",108,99,235,15,"Create a desktop shortcut","QSDESKTOP","Startup")
     item("Welcome","Startup","CheckBox",108,120,235,15,"Start with Windows","QSSTARTUP","Install")
