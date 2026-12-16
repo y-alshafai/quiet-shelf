@@ -4,7 +4,7 @@ Quiet Shelf is a lightweight Windows 11 tray launcher written in Rust. Hover ove
 
 Your pinned apps and preferences stay on your PC. Quiet Shelf requires no account and includes no telemetry, analytics, or tracking.
 
-Under **Appearance**, choose Stone Gray or Night Sky from the PhD portal. Each palette has Light and Dark modes and can follow the Windows setting. The 0.2.0 upgrade preserves your pins, language, and hover preferences.
+Under **Appearance**, choose Stone Gray or Night Sky in Light, Dark, or System mode. The 0.2.0 upgrade preserves your pins, language, and hover preferences.
 
 <p>
   <img src="screenshots/app-grid.png" alt="Quiet Shelf pinned app grid in Stone Gray light" width="310" align="top">
