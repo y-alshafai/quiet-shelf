@@ -320,11 +320,12 @@ def build(architecture, executable, source, notices, output, staging, test_insta
             ("Welcome","NOT Installed",650),("Maintenance","Installed AND NOT (REMOVE OR REINSTALL OR RESUME OR ADDLOCAL)",660),
         ]+costing+[("ExecuteAction","NOT QSCLOSE",1300),("Finished","NOT QSCLOSE AND NOT REMOVE AND (NOT Installed OR REINSTALL)",-1)])
         db.table("AdminExecuteSequence",seq,"Action",base+[("InstallAdminPackage",None,3900),("InstallFiles",None,4000),("InstallFinalize",None,6600)])
-        dialogs(db,source / "installer" / "Setup-Wizard.bmp")
-        app_digest = digest(executable)
-        schema_digest = digest(Path(__file__))
+        artwork = source / "installer" / "Setup-Wizard.bmp"
+        dialogs(db,artwork)
+        package_inputs = " ".join(digest(path) for path in (Path(__file__), artwork, cab))
+        package_code = identity(f"{name} {architecture} {package_inputs}")
         db.summary({2:"Quiet Shelf Setup",3:f"{DISPLAY} ({architecture})",4:"Yamen Alshafai",
-            7:platform+";1033",9:identity(name+" "+architecture+" "+app_digest+" "+schema_digest),14:500,15:10,18:"Quiet Shelf installer builder",19:2})
+            7:platform+";1033",9:package_code,14:500,15:10,18:"Quiet Shelf installer builder",19:2})
         check(commit(db.handle), "Commit MSI")
     check(verify_package(str(output)), "Verify Windows Installer package")
     with Database(output,0) as db:

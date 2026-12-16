@@ -41,7 +41,7 @@ SUPPORT
 
 Feedback and change requests belong on GitHub.
 https://github.com/y-alshafai/quiet-shelf/issues
-About opens the GitHub profile of the maintainer.
+About opens the Quiet Shelf issue tracker.
 
 SECURITY UPDATE
 
