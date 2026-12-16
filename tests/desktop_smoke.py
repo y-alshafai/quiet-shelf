@@ -163,6 +163,15 @@ def capture(hwnd, path):
     ImageGrab.grab(bbox=bounds(hwnd), all_screens=True).save(path)
 
 
+def verify_palette(hwnd, path, color):
+    capture(hwnd, path)
+    from PIL import Image
+
+    with Image.open(path) as panel:
+        expected = tuple(bytes.fromhex(color))
+        assert panel.convert("RGB").getpixel((panel.width // 2, 5)) == expected, str(path)
+
+
 def audit_corners(hwnd, path, light_backing=False):
     try:
         from PIL import ImageGrab
@@ -303,17 +312,17 @@ def verify_languages(exe, host, panel, path, folder):
     language = open_submenu(host, 317, "Language")
     assert [get_text(child(language, idx)) for idx in range(340, 343)] == ["English", "Français", "العربية"]
     click_control(child(language, 341))
-    wait_for(lambda: "\ndark 450 fr\n" in path.read_text(encoding="utf-8"), "French preference saves")
+    wait_for(lambda: "\nstone-gray dark 450 fr\n" in path.read_text(encoding="utf-8"), "French preference saves")
     assert launch_shelf(exe, "--about").wait(8) == 0
     about = wait_for(lambda: visible_window("QuietShelf.About"), "French About opens")
-    assert get_text(child(about, 401)).startswith("Version 0.1.1")
+    assert get_text(child(about, 401)).startswith("Version 0.2.0")
     assert "zone de notification" in get_text(child(about, 403))
     capture(about, folder / "about-fr.png")
     send(child(about, 404), 0xF5)
 
     language = open_submenu(host, 317, "Langue")
     click_control(child(language, 342))
-    wait_for(lambda: "\ndark 450 ar\n" in path.read_text(encoding="utf-8"), "Arabic preference saves")
+    wait_for(lambda: "\nstone-gray dark 450 ar\n" in path.read_text(encoding="utf-8"), "Arabic preference saves")
     assert launch_shelf(exe, "--about").wait(8) == 0
     about = wait_for(lambda: visible_window("QuietShelf.About"), "Arabic About opens")
     assert get_text(child(about, 401)).startswith("الإصدار")
@@ -329,11 +338,12 @@ def verify_languages(exe, host, panel, path, folder):
     manager = wait_for(lambda: visible_window("QuietShelf.Manager"), "Arabic app manager opens")
     assert get_text(child(manager, 204)) == "استعراض…"
     assert bounds(child(manager, 201))[0] > bounds(child(manager, 202))[0], "Arabic mirrors app lists"
+    wait_for(lambda: send(child(manager, 201), 0x18B) > 20, "installed apps load in Arabic")
     capture(manager, folder / "manager-ar.png")
     send(child(manager, 211), 0xF5)
     language = open_submenu(host, 317, "اللغة")
     click_control(child(language, 340))
-    wait_for(lambda: "\ndark 450 en\n" in path.read_text(encoding="utf-8"), "English preference saves")
+    wait_for(lambda: "\nstone-gray dark 450 en\n" in path.read_text(encoding="utf-8"), "English preference saves")
 
 
 def assert_grid(panel, count):
@@ -352,33 +362,25 @@ def assert_grid(panel, count):
 
 
 def scroll_rail_for(manager, list_box):
-    list_left, list_top, list_right, list_bottom = bounds(list_box)
-    candidates = []
-
-    @enum_callback
-    def visit(hwnd, _):
-        name = ctypes.create_unicode_buffer(32)
-        window_class(hwnd, name, len(name))
-        if name.value.lower() == "static" and visible(hwnd):
-            x, y, right, bottom = bounds(hwnd)
-            if list_left < x < right <= list_right and list_top <= y < bottom <= list_bottom:
-                candidates.append(hwnd)
-        return True
-
-    enum_children(manager, visit, 0)
-    return candidates[0] if candidates else None
+    _, list_top, list_right, list_bottom = bounds(list_box)
+    rail = child(manager, 240)
+    if rail and visible(rail):
+        left, top, _, bottom = bounds(rail)
+        if left == list_right and top == list_top and bottom == list_bottom:
+            return rail
+    return None
 
 
 def verify_scroll(manager, list_box, folder):
     assert window_long(list_box, -20) & 0x200 == 0, "list has no native white edge"
-    rail = wait_for(lambda: scroll_rail_for(manager, list_box), "a themed scrollbar overlays the installed app list")
+    rail = wait_for(lambda: scroll_rail_for(manager, list_box), "a themed scrollbar aligns with the installed app list")
     x, y, right, bottom = bounds(rail)
     capture(manager, folder / "manager-dark.png")
     before = send(list_box, 0x18E)
     send(list_box, 0x20A, (0x10000 - 120) << 16)
     wait_for(lambda: send(list_box, 0x18E) > before, "mouse wheel advances the scroll rail")
     point = w.POINT((x + right) // 2, bottom - 12)
-    assert window_at_point(point) == rail, "the decorative rail receives input in the former native gutter"
+    assert window_at_point(point) == rail, "the themed scrollbar receives pointer input"
     click(point.x, point.y)
     wait_for(lambda: send(list_box, 0x18E) > 20, "the slim scroll rail accepts pointer input")
     previous = send(list_box, 0x18E)
@@ -475,7 +477,7 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         if quick:
             assert launch_shelf(exe, "--about").wait(8) == 0
             about = wait_for(lambda: visible_window("QuietShelf.About"), "About opens on this architecture")
-            assert "Release 0.1.1" in get_text(child(about, 401))
+            assert "Release 0.2.0" in get_text(child(about, 401))
             assert "y-alshafai" in get_text(child(about, 405))
             send(child(about, 404), 0xF5)
             assert launch_shelf(exe, "--show").wait(8) == 0
@@ -519,8 +521,7 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         click_control(child(menu, 313))
         appearance = wait_for(lambda: visible_window("QuietShelf.Menu", "Appearance"), "Appearance opens as a rounded submenu")
         verify_glass(appearance)
-        assert [get_text(child(appearance, id)) for id in range(320, 323)] == ["System", "Light", "Dark"]
-        assert not child(appearance, 323), "there is one Dark theme"
+        assert [get_text(child(appearance, id)) for id in range(320, 325)] == ["System", "Light", "Dark", "Stone Gray", "Night Sky"]
         capture(appearance, folder / "appearance.png")
         click_control(child(appearance, 321))
         path = exe.parent / "QuietShelf.settings"
@@ -529,21 +530,36 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         assert not find("QuietShelf.Menu", None), "choosing a theme dismisses the menu"
         assert launch_shelf(exe).wait(5) == 0
         wait_for(lambda: visible(panel), "same instance reopens the transformed shelf")
-        capture(panel, folder / "grid-light.png")
+        verify_palette(panel, folder / "stone-gray-light.png", "f8f9fc")
+        appearance = open_submenu(host, 313, "Appearance")
+        click_control(child(appearance, 324))
+        wait_for(lambda: "\nnight-sky light 220 en\n" in path.read_text(encoding="utf-8"), "Night Sky preserves the light mode")
+        assert launch_shelf(exe).wait(5) == 0
+        wait_for(lambda: visible(panel), "Night Sky light grid opens")
+        verify_palette(panel, folder / "night-sky-light.png", "ffffff")
         appearance = open_submenu(host, 313, "Appearance")
         click_control(child(appearance, 322))
-        wait_for(lambda: "\ndark 220 en\n" in path.read_text(encoding="utf-8"), "Dark applies its former greenish palette")
+        wait_for(lambda: "\nnight-sky dark 220 en\n" in path.read_text(encoding="utf-8"), "Night Sky switches to dark")
+        assert launch_shelf(exe).wait(5) == 0
+        wait_for(lambda: visible(panel), "Night Sky dark grid opens")
+        verify_palette(panel, folder / "night-sky-dark.png", "151518")
+        appearance = open_submenu(host, 313, "Appearance")
+        click_control(child(appearance, 323))
+        wait_for(lambda: "\nstone-gray dark 220 en\n" in path.read_text(encoding="utf-8"), "Stone Gray preserves dark mode")
+        assert launch_shelf(exe).wait(5) == 0
+        wait_for(lambda: visible(panel), "Stone Gray dark grid opens")
+        verify_palette(panel, folder / "stone-gray-dark.png", "15181a")
         options = open_submenu(host, 316, "Panel options")
         assert [get_text(child(options, id)) for id in range(330, 333)] == ["Quick hover", "Longer hover", "Click only"]
         click_control(child(options, 331))
-        wait_for(lambda: "\ndark 450 en\n" in path.read_text(encoding="utf-8"), "Panel options saves the hover timing")
+        wait_for(lambda: "\nstone-gray dark 450 en\n" in path.read_text(encoding="utf-8"), "Panel options saves the hover timing")
 
         menu = right_click_tray(host)
         click_control(child(menu, 315))
         about = wait_for(lambda: visible_window("QuietShelf.About"), "About opens from the tray")
         verify_glass(about)
         assert "Built by Yamen Alshafai" in get_text(child(about, 401))
-        assert "Release 0.1.1" in get_text(child(about, 401))
+        assert "Release 0.2.0" in get_text(child(about, 401))
         assert "y-alshafai" in get_text(child(about, 405))
         assert "Quiet Switch and Quiet Processes" in get_text(child(about, 402))
         audit_corners(about, folder / "about-dark.png")
@@ -612,7 +628,7 @@ def desktop_test(exe, folder, expected_machine, quick=False):
         wait_for(lambda: visible(panel), "restarted shelf is visible")
         assert assert_grid(panel, 32) == (8, 8, 8, 8)
         assert get_text(child(panel, 129)) == "Local Demo App", "pin order persists across process start"
-        assert "\ndark 450 en\n" in path.read_text(encoding="utf-8")
+        assert "\nstone-gray dark 450 en\n" in path.read_text(encoding="utf-8")
         post(panel, 0x10)
         wait_for(lambda: not visible(panel), "full shelf closes")
         time.sleep(1)

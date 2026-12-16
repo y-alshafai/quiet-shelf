@@ -1,4 +1,4 @@
-Quiet Shelf — Release 0.1.1
+Quiet Shelf — Release 0.2.0
 Built by Yamen Alshafai
 Windows 11 portable launcher and per-user setup
 
@@ -22,6 +22,10 @@ apps. If Windows places it under the up arrow, open that area or move the
 icon beside the clock. Right-click for Manage apps, Appearance, Language,
 Panel options, About, and Exit. Language offers English, French, and
 Arabic, with a right-to-left layout in Arabic.
+
+Appearance offers Stone Gray and Night Sky from the PhD portal. Each palette
+supports Light, Dark, and System mode. An existing settings file retains your
+pins, language, and hover timing. Older appearance modes move to Stone Gray.
 
 Manage apps searches the Windows Start app catalog. Browse can pin an
 executable on a local drive or a shortcut to a local executable. The

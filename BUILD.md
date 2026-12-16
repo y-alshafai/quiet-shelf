@@ -1,37 +1,33 @@
-# Building and testing Quiet Shelf
+# Building Quiet Shelf
 
-## Build the executable
+The Windows app is written in Rust. It uses Win32 for the tray, windows and drawing, and the Windows Shell for app discovery and launching. The scripts under `installer/` build and verify the Windows Installer package.
 
-From this directory, run the following with Docker in Linux container mode.
+## Docker
 
-    docker build --output type=local,dest=build .
+Use Docker in Linux container mode. The build runs the shared Rust tests and cross-compiles Windows ARM64, x64, and x86 with LLVM-MinGW. It checks each executable’s architecture, GUI subsystem, ASLR, DEP, and imports.
 
-The image runs the state and path-validation tests with address and
-undefined-behavior sanitizers, then cross-compiles ARM64, x64, and x86.
-It checks each PE machine type, GUI subsystem, ASLR, DEP, and imports.
-Windows 11 desktop behavior is tested separately on Windows.
+```sh
+docker build --output type=local,dest=build .
+```
 
-## Build the MSI packages
+`cargo test --locked --lib` exercises the shared settings, launch-target rules, layout, and palette code. This suite can run on Linux ARM64. The tray, Explorer integration, and installers require a Windows 11 desktop for functional testing.
 
-Run the following on Windows 11 with Python. Use one of ARM64, x64, or x86
-for ARCH.
+## Windows installers
 
-    python installer/build_msi.py --arch ARCH --exe build/ARCH/QuietShelf.exe --notices build --output Quiet-Shelf-ARCH.msi --work build/msi-work
+Run the following on Windows 11 with Python. Use `ARM64`, `x64`, or `x86` for `ARCH`.
 
-The installer uses Windows Installer APIs and the offline Quiet Switch
-wizard artwork. It installs per user, offers optional desktop and Windows
-Startup shortcuts, and opens the app or About only when selected on the
-finish page. Setup manages startup independently of the portable app.
-The builder validates the embedded cabinet against the source payload.
+```powershell
+python installer/build_msi.py --arch ARCH --exe build/ARCH/QuietShelf.exe --notices build --output Quiet-Shelf-ARCH.msi --work build/msi-work
+```
 
-## Desktop smoke test
+Setup installs per user. Desktop and Windows sign-in shortcuts are optional. Setup manages the Startup shortcut for the installed app.
 
-Run this on an interactive Windows 11 desktop with Quiet Shelf closed
-and a fresh scratch directory.
+## Desktop test
 
-    python tests/desktop_smoke.py build/ARM64/QuietShelf.exe build/smoke
+Close Quiet Shelf and run the test from an interactive Windows 11 desktop. The final path must be a fresh scratch directory. Pillow enables screenshot and color checks.
 
-The test exercises hover and right-click, glass corner rendering when
-Pillow is installed, app management, scroll input, and launching. Set
-QUIET_SHELF_TEST_SHELL_MESSAGES=1 to replay a tray message if Explorer
-ignores simulated input.
+```powershell
+python tests/desktop_smoke.py build/ARM64/QuietShelf.exe build/smoke-arm64
+```
+
+Use `--quick` for the x64 and x86 launch checks. Set `QUIET_SHELF_TEST_SHELL_MESSAGES=1` to replay the tray callback when Explorer ignores simulated mouse input.
